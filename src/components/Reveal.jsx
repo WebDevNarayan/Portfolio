@@ -1,17 +1,18 @@
 import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useShown } from '../useShown'
 
 const Reveal = ({ children, className }) => {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-8%' })
+  const shown = useShown(ref)
 
   return (
     <motion.div
       ref={ref}
       className={className}
-      initial={{ opacity: 0, y: 16 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
+      initial={{ opacity: 0 }}
+      animate={shown ? { opacity: 1 } : {}}
+      transition={{ duration: 0.5, delay: 0.2, ease: 'easeOut' }}
     >
       {children}
     </motion.div>

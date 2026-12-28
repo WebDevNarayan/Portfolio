@@ -4,8 +4,11 @@ export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
+      colors: { line: '#4a4a4a' },
       fontFamily: {
-        sans: ['General Sans', 'system-ui', 'sans-serif'],
+        sans: ['Switzer', 'system-ui', 'sans-serif'],
+        serif: ['Newsreader', 'Georgia', 'serif'],
+        mono: ['Geist Mono', 'ui-monospace', 'monospace'],
       },
     },
   },

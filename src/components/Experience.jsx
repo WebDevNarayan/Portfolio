@@ -1,5 +1,5 @@
-import Lines from "./Lines";
 import Reveal from "./Reveal";
+import Split from "./Split";
 
 const experiences = [
   {
@@ -55,16 +55,19 @@ const experiences = [
 const Experience = () => (
   <section id="experience" className="section">
     <div className="container-page">
-      <Lines lines={["Experience", "and education"]} className="section-title" />
+      <h2 className="section-title">
+        <span className="thin block"><Split text="Experience" effect="chars" /></span>
+        <span className="tuck block"><Split text="and education" effect="chars" /></span>
+      </h2>
 
-      <div className="mt-14 lg:mt-24">
+      <div className="mt-12 lg:mt-16">
         {experiences.map(({ year, duration, company, role, description, projects, tech }) => (
-          <Reveal key={company} className="grid gap-4 border-t border-neutral-800 py-10 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-14">
-            <p className="text-lg text-neutral-400 lg:pt-1">
-              {duration === "Present" ? `${year} to present` : `${year}, ${duration.toLowerCase()}`}
+          <Reveal key={company} className="grid gap-4 border-t border-line py-10 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-14">
+            <p className="label text-neutral-400 lg:pt-3">
+              <Split effect="chars" text={duration === "Present" ? `${year} to present` : `${year}, ${duration.toLowerCase()}`} />
             </p>
             <div className="max-w-3xl">
-              <h3 className="text-3xl font-medium tracking-[-0.03em] text-neutral-100">{role}</h3>
+              <h3 className="text-3xl tracking-[-0.02em] text-neutral-100"><Split text={role} /></h3>
               <p className="mt-1 text-lg text-neutral-300">{company}</p>
 
               {Array.isArray(description) ? (
@@ -88,10 +91,10 @@ const Experience = () => (
             </div>
           </Reveal>
         ))}
-        <Reveal className="grid gap-4 border-t border-neutral-800 py-10 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-14">
-          <p className="text-lg text-neutral-400 lg:pt-1">2021 to 2023</p>
+        <Reveal className="grid gap-4 border-t border-line py-10 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-14">
+          <p className="label text-neutral-400 lg:pt-3"><Split effect="chars" text="2021 to 2023" /></p>
           <div>
-            <h3 className="text-3xl font-medium tracking-[-0.03em] text-neutral-100">Bachelor of Information Technology</h3>
+            <h3 className="text-3xl tracking-[-0.02em] text-neutral-100"><Split text="Bachelor of Information Technology" /></h3>
             <p className="mt-1 text-lg text-neutral-300">London Metropolitan University, at Informatics College Pokhara</p>
           </div>
         </Reveal>
