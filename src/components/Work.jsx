@@ -13,20 +13,28 @@ const projects = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Node.js", "Express", "PostgreSQL", "Prisma"],
     image: "./images/smebos-home.jpg",
     alt: "SME Business OS home page with a payroll run",
-    aspect: "1280 / 804",
     live: "https://www.smebos.co/",
     app: "https://app.smebos.co/",
   },
   {
-    id: "video-doctor-ai",
-    title: "Video Doctor AI",
-    summary: "Checks a YouTube video and suggests how to improve it.",
-    role: "Developer",
-    did: "Built a React app that takes a video’s details from the YouTube API and uses AI to suggest better titles, thumbnails, SEO and ways to keep people watching.",
-    tech: ["React", "AI/LLM", "YouTube API", "Tailwind CSS"],
-    image: "./images/video-doctor-ai.png",
-    alt: "Video Doctor AI home page with a box to paste a YouTube link",
-    aspect: "2604 / 1600",
+    id: "kiwitradie",
+    title: "KiwiTradie",
+    summary: "Turns a tradie’s WhatsApp voice note into a Xero invoice.",
+    role: "Full-stack developer, 2026, in development",
+    did: "Building the web app, API and background worker. AI listens to the voice note and drafts the invoice, my own code works out the 15% GST to the cent, and nothing goes into Xero until the tradie taps Confirm.",
+    tech: ["Next.js", "TypeScript", "Fastify", "PostgreSQL", "Supabase", "Gemini", "WhatsApp API", "Xero API", "Stripe"],
+    image: "./images/kiwitradie-home.jpg",
+    alt: "KiwiTradie home page with a voice note turned into an invoice",
+  },
+  {
+    id: "retake",
+    title: "Retake",
+    summary: "Shows YouTube creators what’s holding a video back.",
+    role: "Full-stack developer, 2026",
+    did: "Built the React app and the API behind it. Paste a YouTube link and it scores the video, lists what to fix first, and uses AI to write new titles, an opening and a description.",
+    tech: ["React", "Tailwind CSS", "Node.js", "Express", "YouTube API", "Groq AI"],
+    image: "./images/retake-home.jpg",
+    alt: "Retake home page with a box for a YouTube link and an example score",
     live: "https://yt-assistant.vercel.app/",
   },
   {
@@ -36,36 +44,37 @@ const projects = [
     role: "Frontend intern at Rangin Technology, 2022",
     did: "Built frontend features in React, covering product browsing, the cart, sign-in and shopping pages that work on any screen size.",
     tech: ["React", "JavaScript", "REST API", "Styled Components"],
-    image: "./images/dukaan.png",
+    image: "./images/dukaan-home.jpg",
     alt: "Duk@an shop with product categories and prices",
-    aspect: "1920 / 905",
     github: "https://github.com/WebDevNarayan/dukaan",
   },
 ];
 
-const Project = ({ id, title, summary, role, did, tech, image, alt, aspect, live, app, github }) => {
+const Project = ({ id, title, summary, role, did, tech, image, alt, live, app, github }) => {
   const ref = useRef(null);
   const reduced = useReducedMotion();
   const inView = useInView(ref, { once: true, margin: "-10%" });
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduced ? ["0%", "0%"] : ["-3%", "3%"]);
-  const [width, height] = aspect.split(" / ");
+  const y = useTransform(scrollYProgress, [0, 1], reduced ? ["0%", "0%"] : ["-4%", "0%"]);
   const links = [
     ["Visit site", live],
     ["Open app", app],
     ["Source code", github],
   ].filter(([, href]) => href);
+  const Frame = links.length > 0 ? "a" : "div";
 
   return (
     <article id={id} className="scroll-mt-28">
-      <a
+      <Frame
         ref={ref}
-        href={links[0][1]}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={`${title}: ${links[0][0].toLowerCase()}`}
+        {...(links.length > 0 && {
+          href: links[0][1],
+          target: "_blank",
+          rel: "noreferrer",
+          "aria-label": `${title}: ${links[0][0].toLowerCase()}`,
+        })}
         className="group block overflow-hidden rounded-md bg-neutral-900"
-        style={{ aspectRatio: aspect }}
+        style={{ aspectRatio: "1920 / 1010" }}
       >
         <motion.div
           className="h-full"
@@ -73,18 +82,18 @@ const Project = ({ id, title, summary, role, did, tech, image, alt, aspect, live
           animate={inView ? { opacity: 1, scale: 1 } : {}}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          <motion.div style={{ y, scale: reduced ? 1 : 1.06 }} className="h-full">
+          <motion.div style={{ y, scale: reduced ? 1 : 1.04, originY: 0 }} className="h-full">
             <img
               src={image}
               alt={alt}
-              width={width}
-              height={height}
+              width={1920}
+              height={1010}
               loading="lazy"
-              className="h-full w-full object-cover object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
           </motion.div>
         </motion.div>
-      </a>
+      </Frame>
 
       <Reveal className="mt-7 grid gap-6 lg:mt-9 lg:grid-cols-2 lg:gap-12">
         <div>
@@ -95,11 +104,13 @@ const Project = ({ id, title, summary, role, did, tech, image, alt, aspect, live
         <div className="leading-relaxed text-neutral-300">
           <p>{did}</p>
           <p className="mt-4 text-neutral-400">{tech.join(", ")}</p>
-          <div className="mt-6 flex flex-wrap gap-x-7 gap-y-3">
-            {links.map(([label, href]) => (
-              <a key={label} href={href} target="_blank" rel="noreferrer" className="text-link">{label}</a>
-            ))}
-          </div>
+          {links.length > 0 && (
+            <div className="mt-6 flex flex-wrap gap-x-7 gap-y-3">
+              {links.map(([label, href]) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer" className="text-link">{label}</a>
+              ))}
+            </div>
+          )}
         </div>
       </Reveal>
     </article>
