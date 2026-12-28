@@ -38,12 +38,12 @@ const HeroSection = () => {
             height={960}
             amount={0.6}
             fetchpriority="high"
-            className="mx-auto w-full max-w-[16rem] sm:max-w-[21rem] lg:w-[min(29rem,29vw,62svh)] lg:max-w-none"
+            className="mx-auto w-full max-w-[16rem] sm:max-w-[21rem] lg:w-[min(29rem,28vw,62svh)] lg:max-w-none"
           />
         </motion.div>
 
         <motion.div style={{ y: textY }} className="relative z-10">
-          <h1 className="text-[clamp(1.25rem,7.2vw,3.25rem)] font-medium uppercase leading-none tracking-[-0.01em] text-white lg:text-[clamp(3.6rem,5.97vw,5.375rem)]">
+          <h1 className="text-[clamp(1.25rem,7.2vw,3.25rem)] font-medium uppercase leading-none tracking-[-0.025em] text-white lg:text-[clamp(3.6rem,5.97vw,5.375rem)]">
             <span className="thin block"><Split text="Narayan Dura" effect="chars" /></span>
             <span className="tuck ml-[0.7em] flex w-fit items-end gap-[0.1em] whitespace-nowrap">
               <Triangle show={roleDone || reduced} />
@@ -51,7 +51,7 @@ const HeroSection = () => {
               <Triangle show={roleDone || reduced} />
             </span>
           </h1>
-          <p className="mt-8 max-w-[31rem] indent-12 text-[0.95rem] uppercase leading-[1.45] text-neutral-400 sm:text-justify lg:ml-[4.2vw] lg:mt-10 xl:ml-[3.75rem]">
+          <p className="mt-8 max-w-[33.5rem] indent-12 text-[0.95rem] uppercase leading-[1.45] text-neutral-400 sm:text-justify lg:ml-[4.2vw] lg:mt-10 xl:ml-[3.75rem]">
             <Split each={0.02} text="I design and build web apps for" />{' '}
             <Split each={0.02} className="text-white" text="HR, payroll and finance" />
             <Split each={0.02} text=", from the first screen to the live site. I work in React, Next.js, Angular and TypeScript." />

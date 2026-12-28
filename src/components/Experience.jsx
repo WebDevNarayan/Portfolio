@@ -1,10 +1,10 @@
-import Reveal from "./Reveal";
 import Split from "./Split";
+import TimelineRow from "./TimelineRow";
 
 const experiences = [
   {
-    year: "Feb 2024",
-    duration: "Present",
+    year: "2024",
+    period: "February to present",
     company: "Asarfi Technologies Pvt. Ltd.",
     role: "Frontend Engineer",
     description: [
@@ -32,7 +32,7 @@ const experiences = [
   },
   {
     year: "2022",
-    duration: "3 Months",
+    period: "3 months",
     company: "Nep Tech Pal Ltd.",
     role: "Frontend Developer",
     description:
@@ -42,7 +42,7 @@ const experiences = [
   },
   {
     year: "2022",
-    duration: "3 Months",
+    period: "3 months",
     company: "Rangin Technology",
     role: "Frontend Intern",
     description:
@@ -61,43 +61,35 @@ const Experience = () => (
       </h2>
 
       <div className="mt-12 lg:mt-16">
-        {experiences.map(({ year, duration, company, role, description, projects, tech }) => (
-          <Reveal key={company} className="grid gap-4 border-t border-line py-10 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-14">
-            <p className="label text-neutral-400 lg:pt-3">
-              <Split effect="chars" text={duration === "Present" ? `${year} to present` : `${year}, ${duration.toLowerCase()}`} />
-            </p>
-            <div className="max-w-3xl">
-              <h3 className="text-3xl tracking-[-0.02em] text-neutral-100"><Split text={role} /></h3>
-              <p className="mt-1 text-lg text-neutral-300">{company}</p>
+        {experiences.map(({ year, period, company, role, description, projects, tech }) => (
+          <TimelineRow key={company} year={year} period={period}>
+            <h3 className="text-3xl tracking-[-0.02em] text-neutral-100"><Split text={role} /></h3>
+            <p className="mt-1 text-lg text-neutral-300">{company}</p>
 
-              {Array.isArray(description) ? (
-                <ul className="mt-5 list-disc space-y-2 pl-5 leading-relaxed text-neutral-300 marker:text-neutral-600">
-                  {description.map((point) => <li key={point}>{point}</li>)}
-                </ul>
-              ) : (
-                <p className="mt-5 leading-relaxed text-neutral-300">{description}</p>
-              )}
+            {Array.isArray(description) ? (
+              <ul className="mt-5 list-disc space-y-2 pl-5 leading-relaxed text-neutral-300 marker:text-neutral-600">
+                {description.map((point) => <li key={point}>{point}</li>)}
+              </ul>
+            ) : (
+              <p className="mt-5 leading-relaxed text-neutral-300">{description}</p>
+            )}
 
-              <dl className="mt-6 space-y-2 leading-relaxed text-neutral-400">
-                <div>
-                  <dt className="inline font-medium text-neutral-200">Projects: </dt>
-                  <dd className="inline">{projects.join(", ")}</dd>
-                </div>
-                <div>
-                  <dt className="inline font-medium text-neutral-200">Tools: </dt>
-                  <dd className="inline">{tech.join(", ")}</dd>
-                </div>
-              </dl>
-            </div>
-          </Reveal>
+            <dl className="mt-6 space-y-2 leading-relaxed text-neutral-400">
+              <div>
+                <dt className="inline font-medium text-neutral-200">Projects: </dt>
+                <dd className="inline">{projects.join(", ")}</dd>
+              </div>
+              <div>
+                <dt className="inline font-medium text-neutral-200">Tools: </dt>
+                <dd className="inline">{tech.join(", ")}</dd>
+              </div>
+            </dl>
+          </TimelineRow>
         ))}
-        <Reveal className="grid gap-4 border-t border-line py-10 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-14">
-          <p className="label text-neutral-400 lg:pt-3"><Split effect="chars" text="2021 to 2023" /></p>
-          <div>
-            <h3 className="text-3xl tracking-[-0.02em] text-neutral-100"><Split text="Bachelor of Information Technology" /></h3>
-            <p className="mt-1 text-lg text-neutral-300">London Metropolitan University, at Informatics College Pokhara</p>
-          </div>
-        </Reveal>
+        <TimelineRow year="2021" period="to 2023">
+          <h3 className="text-3xl tracking-[-0.02em] text-neutral-100"><Split text="Bachelor of Information Technology" /></h3>
+          <p className="mt-1 text-lg text-neutral-300">London Metropolitan University, at Informatics College Pokhara</p>
+        </TimelineRow>
       </div>
     </div>
   </section>

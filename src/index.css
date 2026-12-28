@@ -5,7 +5,8 @@
 html { color-scheme: dark; }
 
 body {
-  font-family: Switzer, system-ui, sans-serif;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  letter-spacing: -0.02em;
   background: #0f0f0f;
   color: #ededed;
   overflow-x: hidden;
@@ -28,7 +29,7 @@ button:focus-visible {
   .section-title { @apply text-4xl font-medium uppercase leading-none tracking-[-0.02em] text-white lg:text-6xl; }
   .thin { @apply font-serif font-light tracking-normal lg:font-extralight; }
   .tuck { margin-top: -0.2em; }
-  .label { @apply font-mono text-xs uppercase leading-relaxed; }
+  .label { @apply font-mono text-xs uppercase leading-relaxed tracking-normal; }
   .button { @apply inline-block rounded-[5px] border border-[#6b6b6c] px-6 py-2 text-white transition-colors duration-300 hover:bg-white hover:text-black focus-visible:bg-white focus-visible:text-black; }
   .link { @apply relative inline-block whitespace-nowrap; }
   .link > span { display: inline-block; }
@@ -37,7 +38,7 @@ button:focus-visible {
 }
 
 .loading-lines { stroke-dasharray: 4500; animation: draw 8s ease; }
-.loading-name { margin-left: 10px; font-family: 'General Sans', Switzer, sans-serif; font-size: 20px; letter-spacing: 10px; text-transform: uppercase; }
+.loading-name { margin-left: 10px; font-family: 'General Sans', sans-serif; font-size: 20px; letter-spacing: 10px; text-transform: uppercase; }
 
 @keyframes draw {
   from { stroke-dashoffset: 4500; }
