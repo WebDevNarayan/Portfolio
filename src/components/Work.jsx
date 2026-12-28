@@ -25,6 +25,7 @@ const projects = [
     tech: ["Next.js", "TypeScript", "Fastify", "PostgreSQL", "Supabase", "Gemini", "WhatsApp API", "Xero API", "Stripe"],
     image: "./images/kiwitradie-home.jpg",
     alt: "KiwiTradie home page with a voice note turned into an invoice",
+    live: "https://kiwi-tradie.vercel.app/",
   },
   {
     id: "retake",
