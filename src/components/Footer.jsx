@@ -1,39 +1,14 @@
-const navLinks = [
-  { label: 'About',      href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Work',       href: '#work' },
-  { label: 'Contact',    href: '#contact' },
-]
+import { navLinks } from '../links'
 
 const Footer = () => (
-  <footer className="relative border-t border-white/[0.05] py-10 px-6 lg:px-20">
-    <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
-
-      {/* Logo */}
-      <a href="#" className="text-base font-bold tracking-tight">
-        <span className="text-[#ff6200]">n.</span>
-        <span className="text-white/60">dura</span>
-      </a>
-
-      {/* Nav links */}
-      <div className="flex items-center gap-7">
+  <footer className="border-t border-neutral-800 py-8 text-neutral-400">
+    <div className="container-page flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {new Date().getFullYear()} Narayan Dura</p>
+      <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-2">
         {navLinks.map(({ label, href }) => (
-          <a
-            key={label}
-            href={href}
-            className="text-gray-700 font-mono text-xs tracking-wider hover:text-[#ff6200] transition-colors duration-300"
-          >
-            {label}
-          </a>
+          <a key={label} href={href} className="transition-colors hover:text-neutral-100">{label}</a>
         ))}
-      </div>
-
-      {/* Copyright */}
-      <p className="text-gray-700 font-mono text-[11px]">
-        Designed & built by{' '}
-        <span className="text-[#ff6200]">Narayan Dura</span>
-        {' '}· {new Date().getFullYear()}
-      </p>
+      </nav>
     </div>
   </footer>
 )

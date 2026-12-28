@@ -14,7 +14,7 @@ const Social = () => {
         </div>
         <br />
         <div className="font-mont text-right text-[#ffffffbd]">
-          <p className="">naryandura5@gmail.com</p>
+          <p className="">narayandura5@gmail.com</p>
           <p className="">+977 9866050382</p>
         </div>
         <div className="mt-4">

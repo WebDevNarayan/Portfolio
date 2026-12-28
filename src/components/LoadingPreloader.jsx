@@ -70,7 +70,7 @@ const LoadingPreloader = () => {
 
     return (
     <div>
-      <Div className="z-40 -scroll-m-0 loading-page absolute top-0 left-0 w-full h-full flex flex-col gap-1 bg-gradient-to-r from-sky-800 to-indigo-800 items-center justify-center content-center">
+      <Div className="z-40 -scroll-m-0 loading-page absolute top-0 left-0 w-full h-full flex flex-col gap-1 bg-[#0f0f0f] items-center justify-center content-center">
         <svg
           className="svg flex stroke-white"
           xmlns="http://www.w3.org/2000/svg"
