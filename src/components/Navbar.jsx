@@ -1,22 +1,29 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { FaBars, FaTimes } from 'react-icons/fa'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import { navLinks, resume } from '../links'
 import { lenis } from '../lenis'
 import { projects } from '../projects'
 import Logo from './Logo'
 import Magnet from './Magnet'
+import Menu from './Menu'
 import Split from './Split'
 
-const toTop = (e) => {
-  e.preventDefault()
+const toTop = () => {
   history.replaceState(null, '', location.pathname + location.search)
-  lenis.scrollTo(0, { immediate: window.matchMedia('(prefers-reduced-motion: reduce)').matches })
+  lenis.scrollTo(0, { force: true, immediate: window.matchMedia('(prefers-reduced-motion: reduce)').matches })
 }
 
 const Navbar = () => {
   const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
+  const button = useRef(null)
+  const close = useCallback(() => setOpen(false), [])
+
+  const goTop = (e) => {
+    e.preventDefault()
+    setOpen(false)
+    toTop()
+  }
 
   useEffect(() => {
     let last = window.scrollY
@@ -31,21 +38,31 @@ const Navbar = () => {
   }, [])
 
   useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    if (!open) return
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      button.current.focus()
+    }
+    const desktop = window.matchMedia('(min-width: 1024px)')
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
+    desktop.addEventListener('change', close)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      desktop.removeEventListener('change', close)
+    }
+  }, [open, close])
 
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 z-50 text-white mix-blend-difference transition-transform duration-300 [&:has(:focus-visible)]:translate-y-0 ${hidden ? '-translate-y-full' : ''}`}>
+      <header className={`fixed inset-x-0 top-0 z-50 text-white mix-blend-difference transition-transform duration-300 [&:has(:focus-visible)]:translate-y-0 ${hidden && !open ? '-translate-y-full' : ''}`}>
         <div className="mx-auto grid max-w-[97.5rem] grid-cols-[1fr_auto_1fr] items-center px-6 py-5 lg:px-[2.8rem] lg:py-7">
-          <a href="#top" onClick={toTop} className="link thin justify-self-start text-xs uppercase min-[360px]:text-[0.95rem] lg:text-[1.1rem]">
+          <a href="#top" onClick={goTop} className="link thin justify-self-start text-xs uppercase min-[360px]:text-[0.95rem] lg:text-[1.1rem]">
             <span className="!inline-flex items-center gap-2"><span aria-hidden="true" className="hidden h-px w-8 bg-current sm:block" /><Split text="Narayan Dura" effect="chars" /></span>
           </a>
 
           <Magnet>
-            <a href="#top" onClick={toTop} aria-label="Back to top" className="block"><Logo className="h-9 w-auto lg:h-10" /></a>
+            <a href="#top" onClick={goTop} aria-label="Back to top" className="block"><Logo className="h-9 w-auto lg:h-10" /></a>
           </Magnet>
 
           <nav aria-label="Main" className="hidden items-center gap-6 justify-self-end text-[0.95rem] lg:flex xl:gap-11">
@@ -60,37 +77,22 @@ const Navbar = () => {
             </Magnet>
           </nav>
 
-          <button type="button" className="-mr-3 justify-self-end p-3 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
-            <FaBars className="h-5 w-5" />
+          <button
+            ref={button}
+            type="button"
+            className="relative -mr-2.5 h-12 w-12 justify-self-end lg:hidden"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="menu"
+          >
+            <span className={`menu-line ${open ? 'rotate-45' : '-translate-y-1'}`} />
+            <span className={`menu-line ${open ? '-rotate-45' : 'translate-y-1'}`} />
           </button>
         </div>
       </header>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[60] bg-[#0f0f0f]"
-          >
-            <div className="container-page">
-              <div className="flex h-16 items-center justify-end">
-                <button type="button" autoFocus className="-mr-3 p-3 text-neutral-100" onClick={() => setOpen(false)} aria-label="Close menu">
-                  <FaTimes className="h-5 w-5" />
-                </button>
-              </div>
-              <nav aria-label="Mobile" className="mt-8 flex flex-col gap-6 text-4xl font-medium uppercase tracking-[-0.02em] text-neutral-100">
-                {navLinks.map(({ label, href }) => (
-                  <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>
-                ))}
-                <a href={resume} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Resume</a>
-              </nav>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <AnimatePresence>{open && <Menu key="menu" onClose={close} />}</AnimatePresence>
     </>
   )
 }
